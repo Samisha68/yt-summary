@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClipMind</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      width: 400px;
+      min-height: 200px;
+      background: #080808;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    /* ── Header ── */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px 14px;
+      border-bottom: 1px solid #111;
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-dot {
+      width: 8px;
+      height: 8px;
+      background: #ff4444;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .settings-icon-btn {
+      background: none;
+      border: none;
+      color: #444;
+      font-size: 16px;
+      cursor: pointer;
+      padding: 4px;
+      border-radius: 6px;
+      transition: color 0.2s;
+      width: auto;
+    }
+    .settings-icon-btn:hover { color: #888; }
+
+    /* ── Main content ── */
+    #main { padding: 20px; }
+
+    /* Not on YouTube */
+    .empty-state {
+      text-align: center;
+      padding: 24px 0;
+    }
+    .empty-state .icon { font-size: 32px; margin-bottom: 12px; }
+    .empty-state p { font-size: 13px; color: #555; line-height: 1.6; }
+    .empty-state strong { color: #888; }
+
+    /* Video info */
+    .video-title {
+      font-size: 12px;
+      color: #666;
+      margin-bottom: 14px;
+      line-height: 1.4;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Summarize button */
+    #summarize-btn {
+      width: 100%;
+      background: #ff4444;
+      border: none;
+      border-radius: 10px;
+      padding: 12px;
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    #summarize-btn:hover:not(:disabled) { background: #e63939; transform: translateY(-1px); }
+    #summarize-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+    /* Loading */
+    .loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px;
+      gap: 12px;
+      color: #555;
+      font-size: 12px;
+    }
+    .spinner {
+      width: 28px; height: 28px;
+      border: 2px solid #1a1a1a;
+      border-top-color: #ff4444;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Error */
+    .error-box {
+      background: #1a0808;
+      border: 1px solid #3a1010;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-top: 14px;
+    }
+    .error-box p { font-size: 12px; color: #ff6666; line-height: 1.5; }
+    .error-box .hint { color: #555; margin-top: 6px; font-size: 11px; }
+
+    /* Result tabs */
+    #result-area { margin-top: 14px; }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+    .tab-btn {
+      flex: 1;
+      background: none;
+      border: 1px solid #1e1e1e;
+      border-radius: 20px;
+      padding: 6px 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      color: #555;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+    .tab-btn.active {
+      background: #ff4444;
+      border-color: #ff4444;
+      color: #fff;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; } }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #ff4444;
+      margin-bottom: 10px;
+    }
+
+    .takeaways { padding-left: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .takeaways li { font-size: 12px; color: #bbb; line-height: 1.5; }
+    .takeaways li::marker { color: #ff4444; font-weight: 700; }
+
+    .jargon-list { display: flex; flex-direction: column; gap: 8px; }
+    .jargon-item {
+      background: #0f0f0f;
+      border: 1px solid #1a1a1a;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .term {
+      display: block;
+      font-family: 'Syne', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      color: #ff4444;
+      margin-bottom: 3px;
+    }
+    .def { display: block; font-size: 11px; color: #777; line-height: 1.4; }
+
+    .tweet-box {
+      background: #0f0f0f;
+      border: 1px solid #1a1a1a;
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .tweet-box p { font-size: 12px; color: #ccc; line-height: 1.6; margin-bottom: 12px; }
+    .tweet-actions { display: flex; gap: 8px; }
+
+    .copy-btn, .share-btn {
+      flex: 1;
+      padding: 8px;
+      border-radius: 7px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      text-align: center;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .copy-btn { background: #1a1a1a; border: 1px solid #2a2a2a; color: #aaa; }
+    .copy-btn:hover { background: #222; color: #fff; }
+    .share-btn { background: #ff4444; border: 1px solid #ff4444; color: #fff; }
+    .share-btn:hover { background: #e63939; }
+
+    /* ── Settings panel ── */
+    #settings-panel {
+      border-top: 1px solid #111;
+      padding: 16px 20px 20px;
+    }
+    #settings-panel label {
+      display: block;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #555;
+      margin-bottom: 6px;
+    }
+    #settings-panel input {
+      width: 100%;
+      background: #0f0f0f;
+      border: 1px solid #1e1e1e;
+      border-radius: 7px;
+      padding: 9px 11px;
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      outline: none;
+      transition: border-color 0.2s;
+      margin-bottom: 10px;
+    }
+    #settings-panel input:focus { border-color: #ff4444; }
+    #save-btn {
+      width: 100%;
+      background: #1a1a1a;
+      border: 1px solid #2a2a2a;
+      border-radius: 7px;
+      padding: 9px;
+      color: #ccc;
+      font-family: 'Syne', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    #save-btn:hover { background: #222; color: #fff; }
+    .save-status {
+      margin-top: 8px;
+      font-size: 11px;
+      text-align: center;
+      min-height: 16px;
+      color: #4caf50;
+    }
+    .save-status.error { color: #ff6666; }
+    .key-hint {
+      margin-top: 8px;
+      font-size: 10px;
+      color: #333;
+      line-height: 1.5;
+    }
+    .key-hint a { color: #ff4444; text-decoration: none; }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="logo">
+      <div class="logo-dot"></div>
+      ClipMind
+    </div>
+    <button class="settings-icon-btn" id="settings-toggle" title="API Settings">⚙</button>
+  </div>
+
+  <div id="main">
+    <!-- Not on a YouTube video -->
+    <div id="no-video-view">
+      <div class="empty-state">
+        <div class="icon">▶</div>
+        <p>Open a <strong>YouTube video</strong> and click here<br>to summarize it instantly.</p>
+      </div>
+    </div>
+
+    <!-- On a YouTube video -->
+    <div id="youtube-view" class="hidden">
+      <div id="video-title" class="video-title"></div>
+      <button id="summarize-btn">✦ Summarize This Video</button>
+      <div id="result-area"></div>
+    </div>
+  </div>
+
+  <!-- Settings (hidden by default, toggled by gear icon) -->
+  <div id="settings-panel" class="hidden">
+    <label>Anthropic API Key</label>
+    <input type="password" id="api-key" placeholder="sk-ant-..." autocomplete="off">
+    <button id="save-btn">Save API Key</button>
+    <p class="save-status" id="save-status"></p>
+    <p class="key-hint">
+      Get your key at <a href="https://console.anthropic.com" target="_blank">console.anthropic.com</a>.
+      Stored locally in your browser only.
+    </p>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

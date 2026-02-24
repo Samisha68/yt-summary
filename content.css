@@ -1,0 +1,321 @@
+/* ClipMind - YouTube Summarizer Styles */
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+
+#clipmind-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #0f0f0f;
+  color: #fff;
+  border: 1.5px solid #333;
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-family: 'Syne', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 8px;
+  transition: all 0.2s ease;
+  letter-spacing: 0.02em;
+}
+
+#clipmind-btn:hover {
+  background: #1a1a1a;
+  border-color: #ff4444;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(255, 68, 68, 0.2);
+}
+
+.clipmind-icon {
+  color: #ff4444;
+  font-size: 14px;
+}
+
+#clipmind-panel {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  width: 380px;
+  max-height: 80vh;
+  background: #0a0a0a;
+  border: 1px solid #222;
+  border-radius: 16px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 68, 68, 0.1);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  font-family: 'DM Sans', sans-serif;
+  overflow: hidden;
+  animation: clipmind-slide-in 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes clipmind-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.clipmind-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #1a1a1a;
+  background: #0a0a0a;
+  position: sticky;
+  top: 0;
+}
+
+.clipmind-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  color: #fff;
+  letter-spacing: 0.05em;
+}
+
+.clipmind-logo::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #ff4444;
+  border-radius: 50%;
+  margin-right: 8px;
+  animation: clipmind-pulse 2s infinite;
+}
+
+@keyframes clipmind-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.clipmind-close {
+  background: none;
+  border: none;
+  color: #555;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: all 0.2s;
+}
+
+.clipmind-close:hover {
+  color: #fff;
+  background: #222;
+}
+
+.clipmind-body {
+  overflow-y: auto;
+  flex: 1;
+  scrollbar-width: thin;
+  scrollbar-color: #222 transparent;
+}
+
+.clipmind-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 48px 24px;
+  gap: 16px;
+  color: #666;
+  font-size: 13px;
+}
+
+.clipmind-spinner {
+  width: 32px;
+  height: 32px;
+  border: 2px solid #1a1a1a;
+  border-top-color: #ff4444;
+  border-radius: 50%;
+  animation: clipmind-spin 0.8s linear infinite;
+}
+
+@keyframes clipmind-spin {
+  to { transform: rotate(360deg); }
+}
+
+.clipmind-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 12px 16px 8px;
+  border-bottom: 1px solid #1a1a1a;
+  background: #0a0a0a;
+  position: sticky;
+  top: 0;
+}
+
+.clipmind-tab {
+  background: none;
+  border: 1px solid #222;
+  border-radius: 20px;
+  padding: 6px 12px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.clipmind-tab.active {
+  background: #ff4444;
+  border-color: #ff4444;
+  color: #fff;
+}
+
+.clipmind-tab-content {
+  display: none;
+  padding: 16px 20px 24px;
+}
+
+.clipmind-tab-content.active {
+  display: block;
+  animation: clipmind-fade 0.2s ease;
+}
+
+@keyframes clipmind-fade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.clipmind-section-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ff4444;
+  margin: 0 0 16px 0;
+}
+
+.clipmind-takeaways {
+  margin: 0;
+  padding: 0 0 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.clipmind-takeaways li {
+  color: #ccc;
+  font-size: 13px;
+  line-height: 1.6;
+  padding-left: 4px;
+}
+
+.clipmind-takeaways li::marker {
+  color: #ff4444;
+  font-weight: 700;
+}
+
+.clipmind-jargon-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.clipmind-jargon-item {
+  background: #111;
+  border: 1px solid #1e1e1e;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.clipmind-term {
+  display: block;
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  color: #ff4444;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.clipmind-def {
+  display: block;
+  font-size: 12px;
+  color: #999;
+  line-height: 1.5;
+}
+
+.clipmind-tweet-box {
+  background: #111;
+  border: 1px solid #1e1e1e;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.clipmind-tweet-box p {
+  color: #ddd;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0 0 16px 0;
+}
+
+.clipmind-tweet-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.clipmind-copy-btn,
+.clipmind-share-btn {
+  flex: 1;
+  padding: 8px;
+  border-radius: 8px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.clipmind-copy-btn {
+  background: #1a1a1a;
+  border: 1px solid #333;
+  color: #ccc;
+}
+
+.clipmind-copy-btn:hover {
+  background: #222;
+  color: #fff;
+}
+
+.clipmind-share-btn {
+  background: #ff4444;
+  border: 1px solid #ff4444;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clipmind-share-btn:hover {
+  background: #e63939;
+}
+
+.clipmind-error {
+  padding: 24px;
+  text-align: center;
+}
+
+.clipmind-error p {
+  color: #ff6666;
+  font-size: 13px;
+  margin: 0 0 8px;
+}
+
+.clipmind-hint {
+  color: #555 !important;
+  font-size: 12px !important;
+}
